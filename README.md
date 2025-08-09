@@ -1,53 +1,74 @@
 # Raytracer
 
-High-performance ray tracer project. This repo was reconstructed from an uploaded archive.
+A high-performance ray tracer written in C++. This project parses an XML scene file, loads the scene configuration, and renders it into an image (PPM format).
 
-## Project Tree (preview)
+## Features
+
+- Parses scenes from XML files (using TinyXML2)
+- Supports triangle meshes
+- Outputs images in PPM format
+- Intersection handling for multiple geometry types
+- Configurable via external scene files
+
+## Project Structure
 
 ```
-├── Makefile
-├── parser.cpp
-├── parser.h
-├── ppm.cpp
-├── ppm.h
-├── raytracer.cpp
-├── raytracer.tar.gz
-├── tinyxml2.cpp
-└── tinyxml2.h
+Makefile
+parser.cpp / parser.h       # XML parsing and scene data structures
+ppm.cpp / ppm.h             # PPM image output functions
+raytracer.cpp               # Main ray tracing logic
+tinyxml2.cpp / tinyxml2.h   # XML parsing library
 ```
 
-## Getting Started
+## Building
 
-Clone and build on your machine.
+This project uses a simple `Makefile`.
 
-### Build (Make)
+### Build with Make
 ```bash
 make
 ```
 
-## Repo Setup
+### Build manually with g++
+```bash
+g++ -O3 -std=c++17 -o raytracer.exe *.cpp
+```
 
-1. Initialize Git (once):
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit: Raytracer"
-   ```
+The compiled executable will be named `raytracer.exe` (Windows) or `raytracer` (Linux/macOS).
 
-2. Create a GitHub repo **(web or CLI)**:
-   - **Web**: Create a new repo on GitHub, **without** initializing with README.
-   - **CLI (recommended)** using GitHub CLI:
-     ```bash
-     gh repo create YOUR_USERNAME/raytracer --public --source=. --remote=origin --push
-     ```
+## Running
 
-3. If you created the repo via web, connect and push:
-   ```bash
-   git branch -M main
-   git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
-   git push -u origin main
-   ```
+The program expects a scene XML file as input.
+
+```bash
+./raytracer.exe scene.xml
+```
+
+If you don't provide a file, modify `raytracer.cpp` to hardcode a default path:
+
+```cpp
+scene.loadFromXml("path/to/scene.xml");
+```
+
+## Example XML Scene
+
+```xml
+<Scene>
+    <BackgroundColor>0.0 0.0 0.0</BackgroundColor>
+    <Camera>
+        <Position>0.0 0.0 5.0</Position>
+        <Gaze>0.0 0.0 -1.0</Gaze>
+    </Camera>
+    <Triangles>
+        <!-- Define triangle vertices here -->
+    </Triangles>
+</Scene>
+```
+
+## Output
+
+The rendered image will be saved as a `.ppm` file in the working directory.
 
 ## License
 
-Choose a license (MIT recommended for open source) and add `LICENSE`.
+This project is unlicensed — feel free to adapt it for your own use.
